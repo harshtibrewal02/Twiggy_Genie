@@ -11,12 +11,6 @@ The interface features a plum, lavender and apricot palette, a custom food illus
 - [Health check](https://twiggy-genie-api-bax8.onrender.com/health)
 - [Frontend](https://twiggy-genie-alpha-nine.vercel.app)
 
-## Demo
-
-The live profile editor with fictional demo details.
-
-![Demo profile with vegetarian diet, peanut selected and a ₹750 budget](docs/screenshots/demo-profile.jpg)
-
 ## Deployment pipeline
 
 ```mermaid
@@ -39,7 +33,7 @@ and open the [live app](https://twiggy-genie-alpha-nine.vercel.app) after a depl
 - `frontend/` — Next.js, React and TypeScript web app
 - `backend/` — FastAPI, SQLAlchemy, Gemini agent and MCP server
 - `backend/data/` — restaurant and dish catalogue
-- `docs/` and `ARCHITECTURE.md` — architecture and project documentation
+- `ARCHITECTURE.md` — architecture and project documentation
 
 ## Run locally
 
