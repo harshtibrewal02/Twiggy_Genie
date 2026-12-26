@@ -9,7 +9,7 @@ The interface features a plum, lavender and apricot palette, a custom food illus
 - [Backend API](https://twiggy-genie-api-bax8.onrender.com)
 - [API documentation](https://twiggy-genie-api-bax8.onrender.com/docs)
 - [Health check](https://twiggy-genie-api-bax8.onrender.com/health)
-- Frontend deployment pending
+- [Frontend](https://twiggy-genie-alpha-nine.vercel.app)
 
 ## Project structure
 
