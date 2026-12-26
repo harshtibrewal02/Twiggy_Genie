@@ -64,27 +64,46 @@ The agent calls tools through the **same MCP server** an external client would u
 
 ## 2. Deployment
 
+The production deployment uses GitHub as the source repository, Vercel for
+the Next.js frontend, Render for the FastAPI service, and Neon for Postgres.
+The frontend and backend deploy independently from their respective directories.
+
 ```mermaid
 flowchart LR
-  U(["User browser"]) --> V["Vercel<br/>Next.js static app"]
-  U -- "HTTPS + SSE" --> RN["Render (free, Docker)<br/>FastAPI + MCP"]
-  MC(["MCP client / eval runner"]) -- "HTTPS, Bearer token" --> RN
-  V -. "NEXT_PUBLIC_API_URL (build time)" .-> RN
-  RN --> N[("Neon Postgres<br/>AWS US West 2")]
+  GH["GitHub · main"] --> V["Vercel · frontend/"]
+  GH --> RN["Render · backend/<br/>FastAPI + MCP"]
+  U(["User browser"]) --> V
+  U -- "HTTPS + SSE" --> RN
+  MC(["MCP client"]) --> RN
+  RN --> N[("Neon Postgres")]
   RN --> GM(["Gemini API"])
-  UP(["UptimeRobot"]) -- "GET /health every 5 min" --> RN
   U -. "weather" .-> OM(["Open-Meteo"])
 ```
 
 | | Local | Production |
 |---|---|---|
-| API | `uvicorn app.main:app --reload` | Docker image from `backend/Dockerfile` on Render (free) |
-| Database | SQLite file | Neon Postgres, same region as the API |
-| Web | `npm run dev` | Vercel; `NEXT_PUBLIC_API_URL` is baked in at build time |
-| Secrets | `backend/.env` (git-ignored) | Render and Vercel environment settings |
-| Guard rails on boot | none | `ENVIRONMENT=production` refuses a weak `JWT_SECRET` or a missing Gemini key |
+| API | `uvicorn app.main:app --reload` | Docker service on Render |
+| Database | SQLite file | Neon Postgres |
+| Web | `npm run dev` | Next.js project on Vercel |
 
-Free-tier consequences: the API sleeps after ~15 minutes idle (cold start 30-60 s), mitigated but not removed by the UptimeRobot ping. Keeping API and database in the same region mattered more than anything else for latency: moving Neon from Singapore to Oregon took one intent from about 57 s to about 11 s.
+Live endpoints
+
+- [Frontend](https://twiggy-genie-alpha-nine.vercel.app)
+- [Backend](https://twiggy-genie-api-bax8.onrender.com)
+- [API documentation](https://twiggy-genie-api-bax8.onrender.com/docs)
+- [Health check](https://twiggy-genie-api-bax8.onrender.com/health)
+
+The frontend uses `NEXT_PUBLIC_API_URL` to reach the Render service. After a
+deployment, check the health endpoint and try Quick start in the live app.
+An idle Render instance may take time to respond on its first request.
+
+### Frontend structure
+
+The responsive Next.js interface uses a plum, lavender and apricot palette,
+custom food illustrations, and light and dark themes. `Welcome.tsx` and
+`ProfileForm.tsx` handle the starting profile. `ChatApp.tsx`, `Chat.tsx`,
+`DishCards.tsx`, `Panels.tsx` and `OrderTracker.tsx` present conversations,
+menus, carts and simulated delivery updates.
 
 ## 3. Key flows
 
@@ -303,7 +322,7 @@ A background worker that advances orders needs a scheduler, a place to run it, a
 
 **Cost.** About $0.009 per intent at assumed paid prices (an estimate; the real spend on the free tier was $0). Each reply shows its own token usage and cost estimate.
 
-**Observability (honest status).** Today: every chat reply carries usage and latency metadata (shown in the UI and used by the evals), the full tool trace is stored per conversation, `/health` is monitored by UptimeRobot. Missing: structured server logs, request ids, metrics and alerting. With more time I would add JSON logs with a request id, a tool-call counter by outcome and guardrail code, and an alert on 5xx rate and model failover rate.
+**Observability.** Chat replies carry usage and latency metadata shown in the UI, and tool traces are stored per conversation. The API exposes `/health` for deployment checks. External uptime monitoring is not confirmed for this deployment. Structured logs, request metrics and alerting remain future work.
 
 **Scalability.** The API is stateless (JWT, database-backed state, stateless MCP transport), so it scales horizontally. What breaks first: synchronous database calls inside async handlers (needs a thread pool or async driver), per-conversation history loaded on every turn, SSE connections held open per tracked order, and the open eval-token endpoint (no rate limit).
 
@@ -337,7 +356,7 @@ On top of that: a run against a real Postgres 16 (seed, token, 11 tools, an orde
 | Synchronous SQLAlchemy inside async handlers | Simple, fine at this scale | Thread pool or async driver under load |
 | `confirm_high_value` is a plain tool argument | MCP tools need a way to express the second confirmation | An external client can set it itself; a stronger design issues a separate high-value confirmation token |
 | Stateless HTTP for MCP | Works on a free host and with any client | No server-initiated messages |
-| Free-tier hosting plus UptimeRobot | Zero cost | Cold starts reduced, not removed |
+| Render hosting | Simple Docker deployment | Idle instances may have a cold start |
 | API and database in one region | About 5x lower latency | Region fixed by free-tier availability |
 | Cost in evals is an estimate at assumed paid rates | A useful relative number | Real free-tier cost was $0 |
 | Dish art is an emoji and a gradient, not photos | No image assets or licensing, fast | Less appealing than real photos; some dishes map to a generic emoji |
