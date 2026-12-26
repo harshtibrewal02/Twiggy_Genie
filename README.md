@@ -4,6 +4,13 @@ Twiggy Genie is a conversational food-ordering demo. Explore restaurant menus, r
 
 The interface features a plum, lavender and apricot palette, a custom food illustration, light and dark themes, and responsive chat and order panels.
 
+## Deployment links
+
+- [Backend API](https://twiggy-genie-api-bax8.onrender.com)
+- [API documentation](https://twiggy-genie-api-bax8.onrender.com/docs)
+- [Health check](https://twiggy-genie-api-bax8.onrender.com/health)
+- Frontend deployment pending
+
 ## Project structure
 
 - `frontend/` — Next.js, React and TypeScript web app
@@ -65,7 +72,7 @@ The recommended setup uses Render for the API, Vercel for the frontend and Neon 
 5. After Vercel deploys, set `CORS_ORIGINS` to its exact origin in Render and redeploy the API.
 6. Check the API `/health` and `/docs` endpoints, then try Quick start, a menu search and a cart preview in the frontend.
 
-Keep local environment files and secret values out of Git. Deployment URLs can be added here once the services are live.
+Keep local environment files and secret values out of Git. Add the Vercel URL above after the frontend is deployed.
 
 ## Checks
 
