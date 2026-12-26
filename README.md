@@ -11,6 +11,29 @@ The interface features a plum, lavender and apricot palette, a custom food illus
 - [Health check](https://twiggy-genie-api-bax8.onrender.com/health)
 - [Frontend](https://twiggy-genie-alpha-nine.vercel.app)
 
+## Demo
+
+The live profile editor with fictional demo details.
+
+![Demo profile with vegetarian diet, peanut selected and a ₹750 budget](docs/screenshots/demo-profile.jpg)
+
+## Deployment pipeline
+
+```mermaid
+flowchart LR
+  Dev[Local changes] --> GitHub[GitHub main]
+  GitHub --> Vercel[Vercel · Next.js frontend]
+  GitHub --> Render[Render · FastAPI backend]
+  Vercel --> Render
+  Render --> Neon[Neon · PostgreSQL]
+  Render --> Gemini[Gemini API]
+```
+
+Vercel builds `frontend/` from `main`. Render builds the backend from
+`backend/`. The frontend uses the Render API URL and the backend uses the
+Neon database. Check the [health endpoint](https://twiggy-genie-api-bax8.onrender.com/health)
+and open the [live app](https://twiggy-genie-alpha-nine.vercel.app) after a deployment.
+
 ## Project structure
 
 - `frontend/` — Next.js, React and TypeScript web app
@@ -72,7 +95,7 @@ The recommended setup uses Render for the API, Vercel for the frontend and Neon 
 5. After Vercel deploys, set `CORS_ORIGINS` to its exact origin in Render and redeploy the API.
 6. Check the API `/health` and `/docs` endpoints, then try Quick start, a menu search and a cart preview in the frontend.
 
-Keep local environment files and secret values out of Git. Add the Vercel URL above after the frontend is deployed.
+Keep local environment files and secret values out of Git.
 
 ## Checks
 
@@ -84,6 +107,8 @@ npm run build
 
 Backend tests are in `backend/tests/`. Install `backend/requirements-dev.txt` and run `pytest -q` from `backend/`.
 
-## Credits
+## License
 
-This project is based on [Makarand-Kulkarni1/twiggy-genie](https://github.com/Makarand-Kulkarni1/twiggy-genie). Retain applicable attribution and license notices when redistributing it. The ordering and delivery workflow is a simulation.
+See [LICENSE](LICENSE) for the terms covering original contributions in this
+repository and the attribution and licensing status of the upstream project.
+The ordering and delivery workflow is a simulation.
