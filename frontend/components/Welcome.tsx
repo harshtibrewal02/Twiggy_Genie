@@ -5,6 +5,8 @@ import { api, ApiError, ProfileInput } from "@/lib/api";
 import { useTheme } from "@/lib/theme";
 import { Moon, Sun } from "./Icons";
 import ProfileForm from "./ProfileForm";
+import FoodIllustration from "./FoodIllustration";
+import BrandMark from "./BrandMark";
 
 type Mode = "demo" | "signup" | "login";
 
@@ -59,22 +61,22 @@ export default function Welcome({ onAuthed }: { onAuthed: (token: string) => voi
         {theme === "dark" ? <Sun /> : <Moon />}
       </button>
       <section className="hero">
-        <div className="logo">
-          Twiggy <span>Genie</span>
-        </div>
-        <h1>Order food by <em>just asking.</em></h1>
+        <div className="welcome-brand"><BrandMark /><span>Twiggy <b>Genie</b></span></div>
+        <div className="hero-kicker">THE FOOD CONCIERGE</div>
+        <h1>Cravings, meet <em>Genie.</em></h1>
         <p>
           Tell Genie what you feel like. It searches real menus, respects your diet and allergies, shows you the cart,
           and orders only after you say yes.
         </p>
+        <FoodIllustration />
         <ul className="points">
-          <li>Allergen and diet rules are enforced by the server, not just the AI</li>
-          <li>Every tool call is visible, so you can see exactly what Genie did</li>
-          <li>Built on an MCP server: the same tools work from Claude Desktop or Cursor</li>
+          <li>Suggestions tailored to your dietary preferences</li>
+          <li>Review your cart before confirming an order</li>
         </ul>
       </section>
 
       <form className="card auth" onSubmit={submit}>
+        <div className="auth-heading"><span className="eyebrow">GET STARTED</span><h2>Welcome to the table</h2><p className="hint">Choose how you’d like to continue.</p></div>
         <div className="tabs" role="tablist">
           <button type="button" role="tab" aria-selected={mode === "demo"} className={mode === "demo" ? "on" : ""} onClick={() => setMode("demo")}>
             Quick start

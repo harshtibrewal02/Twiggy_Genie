@@ -9,6 +9,7 @@ import Chat from "./Chat";
 import { Bag, Brain, Chat as ChatIcon, Moon, Receipt, Sun } from "./Icons";
 import { CartPanel, MemoryPanel, OrdersPanel } from "./Panels";
 import ProfileForm from "./ProfileForm";
+import BrandMark from "./BrandMark";
 
 type Tab = "cart" | "orders" | "memory";
 
@@ -97,8 +98,8 @@ export default function ChatApp({ token, onSignOut }: { token: string; onSignOut
     <div className="app">
       <header className="top">
         <div className="brand">
-          <span className="logo-sm" aria-hidden>T</span>
-          <strong>Twiggy <em>Genie</em></strong>
+          <BrandMark />
+          <strong>Twiggy <em>Genie</em><small>FOOD CONCIERGE</small></strong>
         </div>
 
         <button className="profile-chips" onClick={openProfile} aria-label="Edit your profile" disabled={!profile}>
@@ -148,6 +149,7 @@ export default function ChatApp({ token, onSignOut }: { token: string; onSignOut
           injected={injected}
         />
         <aside className="side" aria-label="Cart, orders and memory">
+          <div className="desk-heading"><span className="eyebrow">YOUR WORKSPACE</span><h2>Order desk</h2></div>
           <div className="tabs" role="tablist">
             {(["cart", "orders", "memory"] as Tab[]).map((t) => (
               <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>

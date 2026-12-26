@@ -1,6 +1,7 @@
 "use client";
 
 import { Part, Suggestion, Weather, greeting, HINGLISH } from "@/lib/situation";
+import FoodIllustration from "./FoodIllustration";
 
 export default function Hero({
   part,
@@ -17,17 +18,20 @@ export default function Hero({
 }) {
   return (
     <div className="hero-chat">
-      <span className="orb" aria-hidden />
-      <h2>{greeting(part)}. What are you hungry for?</h2>
-      <p>
-        Tell Genie in your own words, in English, Hindi or Hinglish. It searches real menus, respects your diet and
-        allergies, and orders only after you say yes.
-      </p>
+      <div className="chat-feature">
+        <div>
+          <div className="chat-intro-label"><span className="intro-mark" aria-hidden>✦</span> GENIE FOOD CONCIERGE</div>
+          <h2>{part === "night" ? greeting(part) : `${greeting(part)}. What are you hungry for?`}</h2>
+          <p>Ask in English, Hindi or Hinglish. Explore menus and review your order with Genie.</p>
+        </div>
+        <FoodIllustration />
+      </div>
       {weather && (
         <div className="weather" title="Genie uses the time and weather to suggest food">
           <span aria-hidden>{weather.emoji}</span> {weather.temp}&deg;C, {weather.label} in {city}
         </div>
       )}
+      <div className="suggest-heading">Ideas to get you started</div>
       <div className="suggest-grid">
         {items.map((s) => (
           <button key={s.title} className="suggest" onClick={() => onPick(s.prompt)}>

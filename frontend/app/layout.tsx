@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { THEME_SCRIPT, ThemeProvider } from "@/lib/theme";
 import { ToastProvider } from "@/lib/toast";
 import "./globals.css";
+import "./refresh.css";
 
 export const metadata: Metadata = {
   title: "Twiggy Genie: order food by chatting",
@@ -12,7 +13,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

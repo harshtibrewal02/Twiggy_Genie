@@ -162,6 +162,10 @@ export default function Chat({
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
+    if (messages.length === 0) {
+      el.scrollTop = 0;
+      return;
+    }
     const near = el.scrollHeight - el.scrollTop - el.clientHeight < 240;
     if (near || messages[messages.length - 1]?.role === "user") el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [messages]);
