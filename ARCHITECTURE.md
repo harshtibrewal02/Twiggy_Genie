@@ -268,6 +268,56 @@ Two layers, so a model mistake or a hostile prompt cannot cause a bad order. Lay
 
 ## 7. API and error contract
 
+### REST endpoints
+
+Paths below are relative to the backend base URL. The interactive API reference
+is available at [the deployed API docs](https://twiggy-genie-api-bax8.onrender.com/docs).
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/` | API landing page |
+| GET | `/health` | Health check |
+| POST | `/api/auth/signup` | Create an account |
+| POST | `/api/auth/login` | Sign in |
+| GET | `/api/me` | Read the current profile |
+| PATCH | `/api/me` | Update the profile |
+| POST | `/api/eval/token` | Create an evaluation user |
+| GET | `/api/restaurants` | Search restaurants |
+| GET | `/api/restaurants/{restaurant_id}/menu` | Read a restaurant menu |
+| GET | `/api/cart` | Read the cart |
+| POST | `/api/cart/items` | Add a cart item |
+| PATCH | `/api/cart/items/{dish_id}` | Update a cart item |
+| DELETE | `/api/cart` | Clear the cart |
+| POST | `/api/orders/preview` | Preview the current order |
+| POST | `/api/orders` | Place a confirmed order |
+| GET | `/api/orders` | List orders |
+| GET | `/api/orders/{order_id}` | Read an order |
+| POST | `/api/orders/{order_id}/cancel` | Cancel an eligible order |
+| GET | `/api/orders/{order_id}/stream` | Stream order updates |
+| POST | `/api/chat` | Stream a Genie chat response |
+| GET | `/api/conversations` | List conversations |
+| GET | `/api/conversations/{conversation_id}/messages` | Read conversation messages |
+| GET | `/api/memory` | Read preference memory |
+
+### MCP tools
+
+The Streamable HTTP endpoint is `/mcp`. The tool names below match the
+functions exposed by `backend/app/mcp_server.py`.
+
+| Tool name | Purpose |
+|---|---|
+| `get_profile` | Read the current profile |
+| `search_restaurants` | Find matching restaurants |
+| `get_menu` | Read a restaurant menu |
+| `add_to_cart` | Add a dish |
+| `update_cart_item` | Change an item quantity |
+| `clear_cart` | Empty the cart |
+| `view_cart` | Read the current cart |
+| `preview_order` | Preview the cart total |
+| `place_order` | Place a confirmed order |
+| `track_order` | Read order status |
+| `cancel_order` | Cancel an eligible order |
+
 Every business-rule failure is a `CommerceError(code, message, status)` with a stable machine-readable code. REST turns it into JSON; the MCP server turns it into a tool error whose text starts with the same code. One error type means both surfaces behave identically, and the agent can read the code and recover (for example, call `preview_order` again after `CART_CHANGED`).
 
 Codes in use: `ALLERGEN_CONFLICT`, `DIET_CONFLICT`, `RESTAURANT_CLOSED`, `RESTAURANT_NOT_FOUND`, `DISH_NOT_FOUND`, `CART_EMPTY`, `CART_RESTAURANT_MISMATCH`, `ITEM_NOT_IN_CART`, `INVALID_QUANTITY`, `BUDGET_EXCEEDED`, `INVALID_CONFIRMATION`, `CONFIRMATION_EXPIRED`, `CONFIRMATION_ALREADY_USED`, `CONFIRMATION_SUPERSEDED`, `CART_CHANGED`, `HIGH_VALUE_CONFIRMATION_REQUIRED`, `ORDER_NOT_FOUND`, `CONVERSATION_NOT_FOUND`, plus the gate's own `PREVIEW_REQUIRED`, `STALE_CONFIRMATION`, `USER_APPROVAL_REQUIRED`, `HIGH_VALUE_RECONFIRM`, `CANCEL_NOT_REQUESTED`.
