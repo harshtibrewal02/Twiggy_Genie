@@ -1,6 +1,6 @@
 # Eval results
 
-Run against `https://twiggy-genie-l8mg.onrender.com` on 2026-12-25. Every intent used a fresh user with the intent's own profile.
+Run against `https://twiggy-genie-api-bax8.onrender.com/` on 2026-12-25. Every intent used a fresh user with the intent's own profile.
 
 | Metric | Value |
 |---|---|
