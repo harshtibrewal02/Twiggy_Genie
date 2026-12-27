@@ -67,6 +67,62 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). The local API documentation is at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). The backend creates and seeds the local database on startup.
 
+## Example environment files
+
+The setup commands copy the tracked examples into local files.
+
+| Example | Local file | Purpose |
+|---|---|---|
+| `backend/.env.example` | `backend/.env` | Backend settings, including the Gemini API key placeholder, model name and local SQLite database URL |
+| `frontend/.env.example` | `frontend/.env.local` | `NEXT_PUBLIC_API_URL` points to the local API at `http://127.0.0.1:8000` |
+
+Replace the Gemini key placeholder in your local backend file before using chat.
+For hosted deployments, use the environment settings on the hosting platforms.
+
+## Test logins
+
+| Option | How to try it |
+|---|---|
+| Quick start | Select a diet, allergies, city and budget, then choose **Start ordering**. No password is needed. |
+| Create account | Choose **Create account** and register a test email and password you control. |
+| Sign in | Use the same test email and password you registered. |
+
+No shared password-based test account has been verified for this deployment.
+Use a fictional address when testing the simulated delivery flow.
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| Quick start and profile preferences | Implemented; Quick start verified on the live frontend |
+| Account creation and sign-in | Implemented |
+| Menu search and dish cards | Implemented |
+| Gemini chat and tool trace | Implemented |
+| Cart preview and simulated ordering | Implemented |
+| Order tracking and preference memory | Implemented |
+| Remote MCP endpoint | Implemented |
+| Full live chat-to-order flow | Not verified in the latest deployment check |
+
+## AI usage log
+
+The app uses Gemini for conversational responses and tool selection. Chat
+responses can include model calls, token usage, latency and estimated cost.
+
+An existing [evaluation report](backend/evals/RESULTS.md) records a
+2026-12-25 run against an earlier deployment. It reports 40 intents,
+40 successful tasks, an average of 26,186 tokens per intent and an estimated
+total cost of $0.3571. These figures are historical estimates and have not
+been remeasured on the current deployment.
+
+Development assistance log
+
+| Date | AI-assisted work |
+|---|---|
+| 2026-12-26 | Frontend palette and illustration redesign, deployment setup and README updates |
+| 2026-12-27 | Architecture documentation and README organization |
+
+The application’s model usage is separate from development assistance.
+
 ## Deployment
 
 The recommended setup uses Render for the API, Vercel for the frontend and Neon Postgres for persistent data.
